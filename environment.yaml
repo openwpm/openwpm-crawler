@@ -6,6 +6,10 @@ dependencies:
 - requests
 - redis
 - s3cmd
+# needed by openwpm-utils, whose pip build requires the LevelDB headers
+- plyvel
+# newer versions lack pkg_resources, which openwpm-utils imports
+- setuptools<81
 # for analysis
 - ipykernel
 - flake8-isort
