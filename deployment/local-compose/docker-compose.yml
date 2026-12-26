@@ -1,10 +1,12 @@
-version: "3"
 services:
     crawler:
         image: openwpm:latest
         command: ["python3", "crawler.py"]
         environment:
-            - S3_ENDPOINT=http://localstack:4572
+            - S3_ENDPOINT=http://s3:9090
+            - S3_BUCKET=openwpm-crawls
+            - AWS_ACCESS_KEY_ID=foo
+            - AWS_SECRET_ACCESS_KEY=foo
             - REDIS_HOST=redis
             - CRAWL_DIRECTORY=local-crawl
             - DISPLAY=${DISPLAY}
@@ -12,12 +14,18 @@ services:
         volumes:
             - /tmp/.X11-unix:/tmp/.X11-unix
         shm_size: 2G
+        # Reaps killed browser processes, which the crawler otherwise waits for
+        init: true
+        # An interrupted crawler can take more than 30 seconds to shut down
+        stop_grace_period: 60s
         depends_on:
             - redis
-            - localstack
+            - s3
     redis:
         image: redis:latest
-    localstack:
-        image: localstack/localstack
+    s3:
+        image: adobe/s3mock:5
         environment:
-            - SERVICES=s3
+            - COM_ADOBE_TESTING_S3MOCK_STORE_INITIAL_BUCKETS=openwpm-crawls
+        ports:
+            - "127.0.0.1:9090:9090"
