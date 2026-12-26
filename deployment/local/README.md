@@ -54,7 +54,7 @@ cd -
 ## Set up a mock S3 service
 
 ```
-kubectl apply -f localstack.yaml
+kubectl apply -f s3.yaml
 ```
 
 ## Deploy the redis server which we use for the work queue
@@ -144,8 +144,9 @@ lrange crawl-queue:processing 0 -1
 
 (Optional) You can alternatively use [a web UI](https://github.com/joeferner/redis-commander) to inspect the contents of the queue:
 ```
-kubectl apply -f https://raw.githubusercontent.com/motin/redis-commander/issue-360/k8s/redis-commander/deployment.yaml
-kubectl apply -f https://raw.githubusercontent.com/motin/redis-commander/issue-360/k8s/redis-commander/service.yaml
+kubectl apply -f https://raw.githubusercontent.com/joeferner/redis-commander/master/k8s/redis-commander/deployment.yaml
+kubectl apply -f https://raw.githubusercontent.com/joeferner/redis-commander/master/k8s/redis-commander/service.yaml
+kubectl set env deployment/redis-commander REDIS_HOSTS=local:redis-box:6379
 kubectl port-forward svc/redis-commander 8081:8081
 open http://localhost:8081/
 ```
@@ -189,7 +190,7 @@ The crawl logs will end up in `./local-crawl-results/logs`
 
 When it has completed, run:
 ```
-s3cmd --verbose --access_key=foo --secret_key=foo --host=http://localhost:32001 --host-bucket=localhost --no-ssl sync --delete-removed s3://localstack-foo local-crawl-results/data
+s3cmd --verbose --access_key=foo --secret_key=foo --host=http://localhost:32001 --host-bucket=localhost --no-ssl sync --delete-removed s3://openwpm-crawls local-crawl-results/data
 ```
 
 The crawl data will end up in Parquet format in `./local-crawl-results/data`
@@ -198,11 +199,10 @@ The crawl data will end up in Parquet format in `./local-crawl-results/data`
 
 ```
 mkdir /tmp/empty
-s3cmd --verbose --access_key=foo --secret_key=foo --host=http://localhost:32001 --host-bucket=localhost --no-ssl sync --delete-removed --force /tmp/empty/ s3://localstack-foo
+s3cmd --verbose --access_key=foo --secret_key=foo --host=http://localhost:32001 --host-bucket=localhost --no-ssl sync --delete-removed --force /tmp/empty/ s3://openwpm-crawls
 kubectl delete -f crawl.yaml
-kubectl delete -f localstack.yaml
+kubectl delete -f s3.yaml
 kubectl delete -f redis.yaml
-kubectl delete pod temp
 rm -r local-crawl-results/data
 rm -r local-crawl-results/logs
 ```
