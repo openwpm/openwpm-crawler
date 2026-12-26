@@ -23,10 +23,9 @@ echo "DEL $REDIS_QUEUE_NAME:processing" >> joblist.txt
 echo "DEL $REDIS_QUEUE_NAME:retries" >> joblist.txt
 
 # tr #1 = Remove dos-style line endings which appears in some lists
-# sed #1 = Add site list in reverse order since the queue gets worked upon from the bottom up
-# sed #2 = Quote single quotes
-# awk #1 = Add the RPUSH command with the site value within single quotes
-cat "$SITE_LIST_CSV" | tr -d '\r' | sed '1!G;h;$!d' | sed "s/'/\\\'/g" | awk -F ',' 'FNR > 0 {print "RPUSH '$REDIS_QUEUE_NAME' '\''"$1","$2"'\''"}' >> joblist.txt
+# sed #1 = Quote single quotes
+# awk #1 = Add the LPUSH command (the queue gets worked upon from the right) with the site value within single quotes
+cat "$SITE_LIST_CSV" | tr -d '\r' | sed "s/'/\\\'/g" | awk 'NF {print "LPUSH '$REDIS_QUEUE_NAME' '\''"$0"'\''"}' >> joblist.txt
 
 
 if [[ "$REDIS_HOST" != "" ]]; then 

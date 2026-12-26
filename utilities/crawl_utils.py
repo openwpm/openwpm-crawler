@@ -8,7 +8,7 @@ import json
 import glob
 import os
 
-ALEXA_LIST = 'http://s3.amazonaws.com/alexa-static/top-1m.csv.zip'
+TRANCO_LIST = 'https://tranco-list.eu/top-1m.csv.zip'
 
 
 def get_top_1m(location):
@@ -21,7 +21,7 @@ def get_top_1m(location):
     site_list = os.path.join(location, 'top-1m.csv')
     if not os.path.isfile(site_list):
         print("%s does not exist, downloading a copy." % site_list)
-        resp = requests.get(ALEXA_LIST)
+        resp = requests.get(TRANCO_LIST)
         print(resp)
         with zipfile.ZipFile(BytesIO(resp.content), 'r') as zpf:
             contents = zpf.read(zpf.infolist()[0])
@@ -33,7 +33,7 @@ def get_top_1m(location):
         with open(site_list, 'rb') as f:
             contents = f.read()
 
-    return [x.split(',')[-1] for x in contents.decode('utf8').split('\n')]
+    return [x.split(',')[-1] for x in contents.decode('utf8').splitlines()]
 
 
 def get_sampled_sites(location, include_rank=False,
@@ -70,7 +70,7 @@ def sample_top_sites(location, include_rank=False,
         Location of top 1 million site list. If the list does not exist at this
         location it will be downloaded.
     include_rank : bool
-        Indicates whether or not to include the alexa rank in the output sample
+        Indicates whether or not to include the Tranco rank in the output sample
     slices : list of tuples
         List of slices to sample. Each slice should be given as follows:
         (# of sites, start_index, end_index)
@@ -84,7 +84,7 @@ def sample_top_sites(location, include_rank=False,
     location = os.path.expanduser(location)
     top_1m = get_top_1m(location)
     if include_rank:
-        top_1m = zip(range(len(top_1m)), top_1m)
+        top_1m = list(zip(range(len(top_1m)), top_1m))
     sites = list()
     for sl in slices:
         sites.extend(random.sample(top_1m[sl[1]:sl[2]], sl[0]))
