@@ -26,6 +26,10 @@ See [./deployment/local/README.md](./deployment/local/README.md).
 
 See [./deployment/gcp/README.md](./deployment/gcp/README.md).
 
+## Run a crawl in Amazon Web Services
+
+See [./deployment/aws/README.md](./deployment/aws/README.md).
+
 ## Run a crawl locally (using docker-compose)
 
 See [./deployment/local-compose/README.md](./deployment/local-compose/README.md).
