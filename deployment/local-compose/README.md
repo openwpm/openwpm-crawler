@@ -77,22 +77,22 @@ echo "1,http://www.example.com
 ../load_site_list_into_redis.sh crawl-queue site_list.csv 
 ```
 
-(Optional) To load Alexa Top 1M into redis:
+(Optional) To load Tranco Top 1M into redis:
 
 ```
-cd ..; ./load_alexa_top_1m_site_list_into_redis.sh crawl-queue; cd -
+cd ..; ./load_tranco_top_1m_site_list_into_redis.sh crawl-queue; cd -
 ```
 
 You can also specify a max rank to load into the queue. For example, to add the
-top 1000 sites from the Alexa Top 1M list:
+top 1000 sites from the Tranco Top 1M list:
 
 ```
-cd ..; ./load_alexa_top_1m_site_list_into_redis.sh crawl-queue 1000; cd -
+cd ..; ./load_tranco_top_1m_site_list_into_redis.sh crawl-queue 1000; cd -
 ```
 
-(Optional) Use some of the `../../utilities/crawl_utils.py` code. For instance, to fetch and store a sample of Alexa Top 1M to `/tmp/sampled_sites.json`:
+(Optional) Use some of the `../../utilities/crawl_utils.py` code. For instance, to fetch and store a sample of Tranco Top 1M to `/tmp/sampled_sites.json`:
 ```
-source ../../venv/bin/activate
+conda activate openwpm-crawler
 cd ../../; python -m utilities.get_sampled_sites; cd -
 ```
 
