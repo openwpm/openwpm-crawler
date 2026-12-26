@@ -32,9 +32,9 @@ spec:
         - name: CRAWL_DIRECTORY
           value: 'openwpm-crawl'
         - name: S3_BUCKET
-          value: 'localstack-foo'
+          value: 'openwpm-crawls'
         - name: S3_ENDPOINT
-          value: 'http://localstack:4572'
+          value: 'http://s3:9090'
         - name: HTTP_INSTRUMENT
           value: '1'
         - name: COOKIE_INSTRUMENT
@@ -56,3 +56,5 @@ spec:
         - name: MAX_JOB_RETRIES
           value: '2'
       restartPolicy: OnFailure
+      # An interrupted crawler can take up to 50 seconds to shut down
+      terminationGracePeriodSeconds: 90

@@ -28,7 +28,7 @@ export CRAWL_PREFIX="foo"
 - `gcloud config set project $PROJECT` to the project that was created.
 - `gcloud config set compute/zone us-central1-f` to the default region you want resources to be provisioned.
   - [GCP Regions](https://cloud.google.com/compute/docs/regions-zones/) for current list of regions.
-- `gcloud components install kubectl`
+- `gcloud components install kubectl gke-gcloud-auth-plugin`
 
 ### Setup GKE Cluster
 
@@ -246,7 +246,7 @@ kubectl describe job openwpm-crawl
 
 ### Inspecting crawl results
 
-The crawl data will end up in Parquet format in the S3 bucket that you configured.
+The crawl data will end up in Parquet format in the GCS bucket that you configured.
 
 ## Deleting resources after the crawl
 
