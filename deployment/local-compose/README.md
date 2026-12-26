@@ -8,7 +8,7 @@ It behaves similiar to a user starting containers manually only using the Docker
 as such it might be a good starting point for getting started with OpenWPM distributed crawls.
 
 The given `docker-compose.yml` will create a container for each essential part
-of a distributed crawl. One `localstack` instance, one `reddis` instance and one OpenWPM `crawler`.
+of a distributed crawl. One `s3` instance, one `redis` instance and one OpenWPM `crawler`.
 
 - [Run a local OpenWPM crawl using Docker Compose](#run-a-local-openwpm-crawl-using-docker-compose)
   - [Prerequisites](#prerequisites)
@@ -51,20 +51,20 @@ cd -
 ### Set up a mock S3 service
 
 ```
-docker-compose up -d localstack
+docker compose up -d s3
 ```
 
 ### Deploy the redis server which we use for the work queue
 
 ```
-docker-compose up -d redis
+docker compose up -d redis
 ```
 
 ### Adding sites to be crawled to the queue
 
 First set the REDIS_CONTAINER enviroment variable:
 ```
-export REDIS_CONTAINER=$(docker-compose ps -q redis)
+export REDIS_CONTAINER=$(docker compose ps -q redis)
 ```
 Create a comma-separated site list as per:
 
@@ -103,7 +103,7 @@ edit the `docker-compose.yml` to set `SAVE_CONTENT` to `1` if you want to save e
 at the OpenWPM README for more information on this option
 Assuming you have setup the redis-queue all that is left to do is
 ```
-docker-compose up -d crawler
+docker compose up -d crawler
 ```
 Don't add the `-d` if you want to be attached to the stdout of the crawler
 ## Monitor Job
@@ -112,7 +112,7 @@ Don't add the `-d` if you want to be attached to the stdout of the crawler
 
 Get a redis-cli on the redis container:
 ```
-docker exec -it $(docker-compose ps -q redis) sh -c "redis-cli "
+docker exec -it $(docker compose ps -q redis) sh -c "redis-cli "
 ```
 
 Current length of the queue:
@@ -134,34 +134,32 @@ lrange crawl-queue:processing 0 -1
 ### Job status
 
 ```
-docker-compose ps
+docker compose ps
 ```
 
 ### View Job logs
 
 To watch all output from all running containers continuously 
 ```
-docker-compose logs -f
+docker compose logs -f
 ```
 
 ### Running multiple crawlers
 
 By default the `docker-compose.yml` only creates one crawler.  
 You can however always upscale that service
-by running `docker-compose up -d --scale crawler={NUMBER_OF_CONTAINERS}`
+by running `docker compose up -d --scale crawler={NUMBER_OF_CONTAINERS}`
 
 ## Inspecting crawl results
 
 When it has completed, run:
 ```
-export LOCALSTACK_IP=$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' $(docker-compose ps -q localstack))
-
-s3cmd --verbose --access_key=foo --secret_key=foo --host=http://$LOCALSTACK_IP:4572 --host-bucket=localhost --no-ssl sync s3://openwpm-crawls/local-crawl/ crawl-data/
+s3cmd --verbose --access_key=foo --secret_key=foo --host=localhost:9090 --host-bucket=localhost:9090 --no-ssl sync s3://openwpm-crawls/local-crawl/ crawl-data/
 ```
 
-The crawl data will end up in Parquet format in `./crawl-data/data`
+The crawl data will end up in Parquet format in `./crawl-data/visits`
 
 ## Clean up all created containers
 ```
-docker-compose down
+docker compose down
 ```
