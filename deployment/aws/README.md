@@ -1,5 +1,9 @@
 # Run a crawl in Amazon Web Services
 
+> [!WARNING]
+> **This is an unvalidated idea of how to run a crawl, meant as inspiration.** It has never been run on AWS, and it creates resources that cost money until you delete them. See the [main README](../../README.md).
+
+
 ## Prerequisites
 
 - [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html)

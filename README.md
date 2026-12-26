@@ -1,5 +1,14 @@
 # OpenWPM Crawler
 
+> [!WARNING]
+> **These are unvalidated ideas, not supported deployments.**
+> This repository shows how we think about running OpenWPM crawls on more than one machine. Take it as inspiration and expect to adapt it.
+>
+> - The AWS setup has never been run on AWS, and the current GCP and Kubernetes setups have not been tested on a real cluster.
+> - The cloud setups create resources that cost money until you delete them. Read the scripts before you run them.
+> - Test your setup with a small crawl, and check the data, before you rely on it for a study.
+
+
 Launch OpenWPM crawls using Kubernetes [Job](https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/) workloads
 or stand up some docker-compose services to run the crawl in a distributed fashion.
 

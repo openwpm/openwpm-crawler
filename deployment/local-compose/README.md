@@ -1,5 +1,9 @@
 # Run a local OpenWPM crawl using Docker Compose
 
+> [!WARNING]
+> **This is an unvalidated idea of how to run a crawl, meant as inspiration.** See the [main README](../../README.md).
+
+
 [`docker-compose`](https://docs.docker.com/compose/) is a tool that allows for simple local
 container orchestration. It is preshipped with most Docker distributions and otherwise should
 be very easy to set up.

@@ -1,5 +1,9 @@
 # Run a crawl in Google Cloud Platform
 
+> [!WARNING]
+> **This is an unvalidated idea of how to run a crawl, meant as inspiration.** The current version has not been run on GCP, and it creates resources that cost money until you delete them. See the [main README](../../README.md).
+
+
 Documentation and scripts to launch an OpenWPM crawl on a Kubernetes cluster on GCP GKE.
 
 ## Prerequisites

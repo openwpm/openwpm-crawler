@@ -1,5 +1,9 @@
 # Run a local OpenWPM crawl using Kubernetes
 
+> [!WARNING]
+> **This is an unvalidated idea of how to run a crawl, meant as inspiration.** The current version has not been tested on a real cluster. See the [main README](../../README.md).
+
+
 Documentation and scripts to launch an OpenWPM crawl on a Kubernetes cluster locally.
 
 ## Prerequisites
