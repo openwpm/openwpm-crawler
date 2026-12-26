@@ -36,7 +36,7 @@ spec:
           value: '$AWS_REGION'
         - name: HTTP_INSTRUMENT
           value: '1'
-        - name: COOKIE_INSTRUMENT
+        - name: STORAGE_INSTRUMENT
           value: '1'
         - name: NAVIGATION_INSTRUMENT
           value: '1'
